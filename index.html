@@ -179,7 +179,7 @@
                 <a href="#flyers" class="btn primary">🎨 Explore All Designs</a>
                 <a href="tel:+923461605536" class="btn">📞 0346-1605536</a>
                 <a href="https://wa.me/923461605536" target="_blank" class="btn">💬 WhatsApp</a>
-                <a href="mailto:beyach07@gmail.com" class="btn">✉️ Gmail</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=beyach07@gmail.com" target="_blank" class="btn">✉️ Gmail</a>
             </div>
         </div>
 
@@ -206,10 +206,6 @@
                 <div class="design-card" onclick="openModal(this)">
                     <img src="./images/Matcha Tea_20251013_235606_0000.png" onerror="swapExt(this)" alt="Matcha Mood Beverage Poster">
                     <div class="design-caption">Matcha Mood Poster <span>View</span></div>
-                </div>
-                <div class="design-card" onclick="openModal(this)">
-                    <img id="koffeelyPoster" src="./images/koffeely.png" onerror="handleKoffeelyError(this)" alt="Koffeely Brand Poster">
-                    <div class="design-caption">Koffeely Brand Poster <span>View</span></div>
                 </div>
             </div>
         </section>
@@ -290,7 +286,7 @@
                 </div>
                 <div class="contact-box">
                     <span>Gmail</span>
-                    <a href="mailto:beyach07@gmail.com">beyach07@gmail.com</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=beyach07@gmail.com" target="_blank">beyach07@gmail.com</a>
                 </div>
             </div>
         </section>
@@ -329,30 +325,6 @@
                 img.src = img.src.replace(/\.jpg$/i, ".png");
             } else if (img.src.endsWith(".png")) {
                 img.src = img.src.replace(/\.png$/i, ".jpg");
-            }
-        }
-        function handleKoffeelyError(img) {
-            if (!img.dataset.step) {
-                img.dataset.step = "1";
-                img.src = "./images/koffeely.jpg";
-                return;
-            }
-            if (img.dataset.step === "1") {
-                img.dataset.step = "2";
-                fetch("https://api.github.com/repos/beyach07-cpu/portfolio/contents/images")
-                    .then(r => r.json())
-                    .then(list => {
-                        if (Array.isArray(list)) {
-                            const match = list.find(f =>
-                                f.name.toLowerCase().includes("coffee brand") ||
-                                f.name.toLowerCase().includes("koffeely")
-                            );
-                            if (match && match.download_url) {
-                                img.src = match.download_url;
-                            }
-                        }
-                    })
-                    .catch(() => {});
             }
         }
     </script>
