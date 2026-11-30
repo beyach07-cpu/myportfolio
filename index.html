@@ -22,84 +22,137 @@
             line-height: 1.6;
             padding: 0 1.2rem;
         }
-        .container { max-width: 980px; margin: 0 auto; padding: 2.5rem 0 4rem; }
-        
+        .container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+
         /* Navbar */
         nav {
             display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem;
+            padding-bottom: 1.8rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem;
+            flex-wrap: wrap; gap: 1rem;
         }
-        nav .logo { font-weight: 700; font-size: 1.25rem; color: var(--accent); letter-spacing: 0.5px; }
-        nav a { color: var(--muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; transition: 0.2s; }
+        nav .logo { font-weight: 700; font-size: 1.25rem; color: var(--accent); }
+        nav a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; font-size: 0.92rem; }
         nav a:hover { color: var(--text); }
 
         /* Hero */
         .hero {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid var(--border); border-radius: 16px;
-            padding: 3rem 2.4rem; margin-bottom: 3rem;
+            padding: 2.8rem 2.2rem; margin-bottom: 3rem;
         }
-        .hero h1 { font-size: 2.5rem; margin-bottom: 0.4rem; }
-        .hero .role { color: var(--accent); font-size: 1.15rem; font-weight: 500; margin-bottom: 1rem; }
-        .hero p { color: #cbd5e1; max-width: 700px; margin-bottom: 1.8rem; }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+        .hero h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }
+        .hero .role { color: var(--accent); font-size: 1.12rem; font-weight: 500; margin-bottom: 1rem; }
+        .hero p { color: #cbd5e1; max-width: 740px; margin-bottom: 1.6rem; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
         .btn {
-            padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none;
-            font-weight: 600; font-size: 0.92rem; border: 1px solid var(--border);
+            padding: 0.68rem 1.3rem; border-radius: 8px; text-decoration: none;
+            font-weight: 600; font-size: 0.9rem; border: 1px solid var(--border);
             color: var(--text); background: var(--card); transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 0.4rem;
         }
         .btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn:hover { opacity: 0.92; transform: translateY(-2px); }
 
         /* Sections */
-        section { margin-bottom: 3.4rem; }
-        h2 { font-size: 1.5rem; margin-bottom: 1.4rem; border-left: 4px solid var(--accent); padding-left: 0.8rem; }
-
-        /* Projects Grid */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; }
-        .card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between;
-            transition: border-color 0.2s;
-        }
-        .card:hover { border-color: var(--accent); }
-        .card h3 { font-size: 1.15rem; margin-bottom: 0.55rem; }
-        .card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 1.1rem; }
-        .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.2rem; }
-        .tag {
-            font-size: 0.78rem; color: var(--accent);
-            background: rgba(244, 114, 182, 0.12); padding: 0.22rem 0.65rem; border-radius: 6px;
-        }
-        .card-links a { color: var(--accent-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-        .card-links a:hover { text-decoration: underline; }
-
-        /* Skills */
-        .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-        .skill {
-            background: var(--card); border: 1px solid var(--border);
-            padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.88rem;
+        section { margin-bottom: 3.5rem; }
+        h2 {
+            font-size: 1.45rem; margin-bottom: 1.2rem;
+            border-left: 4px solid var(--accent); padding-left: 0.75rem;
         }
 
-        /* Experience */
-        .item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
-        .item h3 { font-size: 1.1rem; }
-        .item span { color: var(--accent); font-size: 0.85rem; display: block; margin-bottom: 0.5rem; }
-        .item p { color: #cbd5e1; font-size: 0.92rem; }
-
-        /* Drive Highlight Box */
-        .drive-banner {
-            background: linear-gradient(135deg, rgba(244, 114, 182, 0.12), rgba(56, 189, 248, 0.12));
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 1.15rem;
+        }
+        .design-card {
+            background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.8rem;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .design-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+        .design-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #0b1120;
+        }
+        .design-caption {
+            padding: 0.75rem 0.95rem;
+            font-size: 0.88rem;
+            color: #e2e8f0;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
+        }
+        .design-caption span { color: var(--accent-secondary); font-size: 0.78rem; }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.92);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            max-height: 90vh;
+            text-align: center;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .modal-title {
+            margin-top: 0.75rem;
+            color: #f8fafc;
+            font-size: 1rem;
+        }
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            right: 28px;
+            font-size: 2.2rem;
+            color: #ffffff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
         }
 
-        /* Footer */
+        /* Skills */
+        .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .skill {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 0.48rem 0.95rem; border-radius: 999px; font-size: 0.88rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
+        }
+        .contact-box {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.3rem;
+        }
+        .contact-box span { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 0.25rem; }
+        .contact-box a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
         footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding-top: 2rem; border-top: 1px solid var(--border); }
     </style>
 </head>
@@ -108,114 +161,137 @@
         <nav>
             <div class="logo">Tayyaba Ashraf</div>
             <div>
-                <a href="#work">Design Work</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
+                <a href="#flyers">Flyers & Posters</a>
+                <a href="#posts">Social Posts</a>
+                <a href="#cards">Invitations</a>
+                <a href="#packaging">Packaging</a>
                 <a href="#contact">Contact</a>
             </div>
         </nav>
 
         <div class="hero">
             <h1>Tayyaba Ashraf</h1>
-            <div class="role">Graphic Designer • Visual Brand Identity & Social Media Creatives</div>
+            <div class="role">Graphic Designer • Flyers, Social Media Posts, Wedding Invitations & Packaging</div>
             <p>
-                Creative Graphic Designer crafting clean brand identities, engaging social media posts, banners, posters, and marketing visuals. Focused on typography, color harmony, and visual storytelling that helps brands stand out.
+                Creative Graphic Designer crafting vibrant food & commercial flyers, social media marketing creatives, custom wedding invitation cards, and product packaging layouts with balanced typography and color harmony.
             </p>
             <div class="btn-group">
-                <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank" class="btn primary">📂 Open Design Portfolio (Google Drive)</a>
-                <a href="#work" class="btn">Explore Work</a>
-                <a href="#contact" class="btn">Hire / Contact</a>
+                <a href="#flyers" class="btn primary">🎨 Explore All Designs</a>
+                <a href="tel:+923461605536" class="btn">📞 0346-1605536</a>
+                <a href="https://wa.me/923461605536" target="_blank" class="btn">💬 WhatsApp</a>
+                <a href="mailto:tayyabaashraf@gmail.com" class="btn">✉️ Gmail</a>
             </div>
         </div>
 
-        <section id="work">
-            <h2>Featured Design Categories</h2>
-            <div class="grid">
-                <div class="card">
-                    <div>
-                        <h3>Brand Identity & Logo Design</h3>
-                        <p>Custom logos, color palettes, typography systems, and cohesive visual brand kits tailored for businesses and startups.</p>
-                        <div class="tags">
-                            <span class="tag">Logo Design</span>
-                            <span class="tag">Brand Kit</span>
-                            <span class="tag">Typography</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank">View Samples in Drive →</a>
-                    </div>
+        <!-- FLYERS & POSTERS -->
+        <section id="flyers">
+            <h2>Flyers & Promotional Posters</h2>
+            <div class="gallery">
+                <div class="design-card" onclick="openModal('images/burger.jpg', 'Burger Promotional Flyer')">
+                    <img src="images/burger.jpg" alt="Burger Flyer">
+                    <div class="design-caption">Burger Promo Flyer <span>View</span></div>
                 </div>
-
-                <div class="card">
-                    <div>
-                        <h3>Social Media & Ad Creatives</h3>
-                        <p>Scroll-stopping Instagram posts, stories, carousel designs, promotional flyers, and digital campaign banners.</p>
-                        <div class="tags">
-                            <span class="tag">Social Media</span>
-                            <span class="tag">Campaigns</span>
-                            <span class="tag">Canva / Adobe</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank">View Samples in Drive →</a>
-                    </div>
+                <div class="design-card" onclick="openModal('images/shawarma.jpg', 'Shawarma Promotional Flyer')">
+                    <img src="images/shawarma.jpg" alt="Shawarma Flyer">
+                    <div class="design-caption">Shawarma Flyer <span>View</span></div>
                 </div>
-
-                <div class="card">
-                    <div>
-                        <h3>Posters, Flyers & Print Layouts</h3>
-                        <p>High-resolution event posters, brochures, product packaging mockups, and business stationery with balanced composition.</p>
-                        <div class="tags">
-                            <span class="tag">Print Design</span>
-                            <span class="tag">Layout</span>
-                            <span class="tag">Mockups</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank">View Samples in Drive →</a>
-                    </div>
+                <div class="design-card" onclick="openModal('images/workshop.jpg', 'Business Growth Workshop Flyer')">
+                    <img src="images/workshop.jpg" alt="Business Growth Workshop">
+                    <div class="design-caption">Business Workshop <span>View</span></div>
                 </div>
-            </div>
-
-            <br>
-            <div class="drive-banner">
-                <div>
-                    <h3 style="margin-bottom: 0.3rem;">Complete Design Showcase Folder</h3>
-                    <p style="color: #cbd5e1; font-size: 0.92rem;">Browse all high-resolution posters, logos, social media creatives, and client work in one folder.</p>
+                <div class="design-card" onclick="openModal('images/chanel.jpg', 'Chanel No 5 Product Poster')">
+                    <img src="images/chanel.jpg" alt="Chanel No 5 Poster">
+                    <div class="design-caption">Chanel No 5 Poster <span>View</span></div>
                 </div>
-                <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank" class="btn primary">View Full Drive Portfolio →</a>
+                <div class="design-card" onclick="openModal('images/matcha.jpg', 'Matcha Mood Beverage Poster')">
+                    <img src="images/matcha.jpg" alt="Matcha Mood Poster">
+                    <div class="design-caption">Matcha Mood Poster <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/koffeely.jpg', 'Koffeely Brand Poster')">
+                    <img src="images/koffeely.jpg" alt="Koffeely Brand Poster">
+                    <div class="design-caption">Koffeely Brand Poster <span>View</span></div>
+                </div>
             </div>
         </section>
 
+        <!-- SOCIAL MEDIA POSTS -->
+        <section id="posts">
+            <h2>Social Media Posts</h2>
+            <div class="gallery">
+                <div class="design-card" onclick="openModal('images/biryani.jpg', 'Desi Biryani Social Post')">
+                    <img src="images/biryani.jpg" alt="Biryani Post">
+                    <div class="design-caption">Biryani Social Post <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/coffee.jpg', 'Gloria Jean\'s Coffee Post')">
+                    <img src="images/coffee.jpg" alt="Gloria Jeans Coffee Post">
+                    <div class="design-caption">Gloria Jean's Coffee <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/brand-speak.jpg', 'We Build Brands That Speak')">
+                    <img src="images/brand-speak.jpg" alt="Brand That Speak">
+                    <div class="design-caption">Brand Agency Post <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/smm.jpg', 'Social Media Marketing Post')">
+                    <img src="images/smm.jpg" alt="Social Media Marketing">
+                    <div class="design-caption">SMM Services Post <span>View</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVITATION CARDS -->
+        <section id="cards">
+            <h2>Wedding & Invitation Cards</h2>
+            <div class="gallery">
+                <div class="design-card" onclick="openModal('images/tehseen-card.jpg', 'Tehseen Wedding Invitation Card')">
+                    <img src="images/tehseen-card.jpg" alt="Tehseen Wedding Card">
+                    <div class="design-caption">Tehseen Wedding Card <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/wedding-card.jpg', 'Royal Purple Wedding Card')">
+                    <img src="images/wedding-card.jpg" alt="Wedding Card">
+                    <div class="design-caption">Purple Wedding Card <span>View</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKAGING DESIGN -->
+        <section id="packaging">
+            <h2>Packaging & Die-Line Mockups</h2>
+            <div class="gallery">
+                <div class="design-card" onclick="openModal('images/gift-box.jpg', 'Custom Gift Box Packaging')">
+                    <img src="images/gift-box.jpg" alt="Gift Box Packaging">
+                    <div class="design-caption">Custom Gift Box <span>View</span></div>
+                </div>
+                <div class="design-card" onclick="openModal('images/serum-packaging.jpg', 'Skincare Serum Box Packaging')">
+                    <img src="images/serum-packaging.jpg" alt="Serum Packaging">
+                    <div class="design-caption">Serum Box Packaging <span>View</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
         <section id="skills">
-            <h2>Design Skills & Tools</h2>
+            <h2>Skills & Expertise</h2>
             <div class="skills-wrap">
-                <span class="skill">Brand Identity & Logos</span>
-                <span class="skill">Social Media Design</span>
-                <span class="skill">Posters & Flyers</span>
-                <span class="skill">Typography & Color Theory</span>
-                <span class="skill">Photo Retouching</span>
-                <span class="skill">Adobe Photoshop</span>
-                <span class="skill">Adobe Illustrator</span>
-                <span class="skill">Canva Pro</span>
-                <span class="skill">Figma / UI Layouts</span>
-                <span class="skill">Print & Packaging Mockups</span>
+                <span class="skill">Food & Commercial Flyers</span>
+                <span class="skill">Social Media Marketing Posts</span>
+                <span class="skill">Wedding & Event Invitations</span>
+                <span class="skill">Product & Box Packaging</span>
+                <span class="skill">Brand Identity & Typography</span>
+                <span class="skill">Canva Pro / Photoshop / Illustrator</span>
             </div>
         </section>
 
-        <section id="experience">
-            <h2>Creative Background</h2>
-            <div class="item">
-                <h3>Freelance & Digital Graphic Designer</h3>
-                <span>2024 – Present</span>
-                <p>Designed visual assets for social media campaigns, digital storefronts, promotional events, and brand refreshes with consistent visual aesthetics and fast turnaround.</p>
-            </div>
-        </section>
-
+        <!-- CONTACT -->
         <section id="contact">
-            <h2>Get In Touch</h2>
-            <div class="item">
-                <p>Available for freelance graphic design projects, social media branding, and creative collaborations. View my complete portfolio folder on <a href="https://drive.google.com/drive/folders/1zmSeYaFFmMcXJ1MorJJ6p7ZA9fcL_Afi?usp=drive_link" target="_blank" style="color: #f472b6; font-weight: 600;">Google Drive</a>.</p>
+            <h2>Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <span>Phone / WhatsApp</span>
+                    <a href="tel:+923461605536">0346-1605536</a>
+                </div>
+                <div class="contact-box">
+                    <span>Gmail</span>
+                    <a href="mailto:tayyabaashraf@gmail.com">tayyabaashraf@gmail.com</a>
+                </div>
             </div>
         </section>
 
@@ -223,5 +299,28 @@
             © 2026 Tayyaba Ashraf • Graphic Designer Portfolio
         </footer>
     </div>
+
+    <!-- Fullscreen Image Modal -->
+    <div class="modal" id="imgModal" onclick="closeModal(event)">
+        <button class="close-btn" onclick="hideModal()">&times;</button>
+        <div class="modal-content">
+            <img id="modalImg" src="" alt="">
+            <div class="modal-title" id="modalTitle"></div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(src, title) {
+            document.getElementById("modalImg").src = src;
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("imgModal").classList.add("active");
+        }
+        function hideModal() {
+            document.getElementById("imgModal").classList.remove("active");
+        }
+        function closeModal(e) {
+            if (e.target.id === "imgModal") hideModal();
+        }
+    </script>
 </body>
 </html>
